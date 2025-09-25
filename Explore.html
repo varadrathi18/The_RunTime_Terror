@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Disha J&K Career Guidance</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Glide.js for carousel -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/css/glide.core.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/css/glide.theme.min.css">
+
+  <style>
+    :root {
+      /* Light theme (default) */
+      --bg-primary: #f9fafb;
+      --bg-secondary: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border-color: #e5e7eb;
+      --app-icon-bg: #e0e7ff;
+      --app-icon-color: #4f46e5;
+      --app-item-hover: #f3f4f6;
+      --card-bg: #ffffff;
+      --footer-bg: #111827;
+      --footer-text: #9ca3af;
+    }
+
+    [data-theme="dark"] {
+      /* Dark theme */
+      --bg-primary: #111827;
+      --bg-secondary: #1f2937;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --border-color: #374151;
+      --app-icon-bg: #374151;
+      --app-icon-color: #e0e7ff;
+      --app-item-hover: #374151;
+      --card-bg: #1f2937;
+      --footer-bg: #030712;
+      --footer-text: #6b7280;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Animated Gradient Background */
+    .gradient-animate {
+      background: linear-gradient(270deg, #6366f1, #3364ea, #0666d4, #1c4aae);
+      background-size: 800% 800%;
+      animation: gradientShift 12s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    
+    /* Scroll Fade-in */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Theme Toggle Switch */
+    .theme-switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 28px;
+    }
+
+    .theme-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .theme-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .theme-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .theme-slider {
+      background-color: #0ea5e9;
+    }
+
+    input:checked + .theme-slider:before {
+      transform: translateX(32px);
+    }
+
+    /* Custom Card Styles */
+    .opportunity-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .opportunity-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .trend-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-color);
+      min-width: 280px;
+    }
+
+    .journey-step {
+      position: relative;
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .journey-step:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .story-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Glide.js customizations */
+    .glide__slide {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Pill buttons */
+    .pill-button {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .pill-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm dark:bg-gray-900/80">
+    <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center space-x-3">
+        <img src="Disha.png" alt="Disha J&K Logo" class="h-20 md:h-16 w-auto">
+        <span class="text-xl md:text-2xl font-bold text-gray-800 dark:text-white">Disha J&amp;K</span>
+      </a>
+      
+      <div class="flex items-center space-x-4 mr-2">
+        <!-- Theme Toggle -->
+        <div class="flex items-center mr-4">
+          <span class="mr-2 text-sm text-gray-600 dark:text-gray-300">Light</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="theme-slider"></span>
+          </label>
+          <span class="ml-2 text-sm text-gray-600 dark:text-gray-300">Dark</span>
+        </div>
+        
+        <!-- Profile Dropdown -->
+        <!-- <div class="relative">
+          <button id="profile-button" class="w-10 h-10 bg-cyan-700 text-white rounded-full flex items-center justify-center font-bold">
+            A
+          </button>
+          
+          <div id="profile-menu" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg py-2 z-50 hidden">
+            <div class="px-4 py-2 border-b dark:border-gray-700">
+              <p class="text-sm font-medium dark:text-white">Ayesha Khan</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Grade 12, Srinagar</p>
+            </div>
+            <a href="Profile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Profile</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border-t dark:border-gray-700">Logout</a>
+          </div>
+        </div>
+      </div> -->
+    </nav>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <!-- <section class="relative py-16 md:py-24 gradient-animate text-white">
+    <div class="container mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">Not sure where to start? Let's Explore Together 🚀</h1>
+      <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90">
+        Discover career options, trending fields, and your hidden strengths. Every big journey starts with a single step.
+      </p>
+      <a href="#opportunities" class="inline-block bg-white text-indigo-700 font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+        Start Exploring
+      </a>
+    </div>
+  </section> -->
+
+  <!-- 2. World of Opportunities Grid -->
+  <section id="opportunities" class="py-16 bg-gray-50 dark:bg-gray-900">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 dark:text-white">World of Opportunities</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Science & Technology -->
+        <div class="opportunity-card">
+          <div class="p-6">
+            <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-atom text-3xl text-blue-600 dark:text-blue-400"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 dark:text-white">Science & Technology</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">AI, Space, Research, Engineering - Shape the future with innovation.</p>
+            <a href="CareerShortlist.html?category=science" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Explore Now →</a>
+          </div>
+        </div>
+        
+        <!-- Arts & Creativity -->
+        <div class="opportunity-card">
+          <div class="p-6">
+            <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-palette text-3xl text-purple-600 dark:text-purple-400"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 dark:text-white">Arts & Creativity</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Design, Media, Writing, Film - Express your unique vision.</p>
+            <a href="CareerShortlist.html?category=arts" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">Explore Now →</a>
+          </div>
+        </div>
+        
+        <!-- Business & Management -->
+        <div class="opportunity-card">
+          <div class="p-6">
+            <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-chart-line text-3xl text-green-600 dark:text-green-400"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 dark:text-white">Business & Management</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Startups, Finance, Marketing - Lead the world of commerce.</p>
+            <a href="CareerShortlist.html?category=business" class="text-green-600 dark:text-green-400 font-semibold hover:underline">Explore Now →</a>
+          </div>
+        </div>
+        
+        <!-- Healthcare & Wellness -->
+        <div class="opportunity-card">
+          <div class="p-6">
+            <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-heartbeat text-3xl text-red-600 dark:text-red-400"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 dark:text-white">Healthcare & Wellness</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Doctors, Mental Health, Fitness - Make a difference in lives.</p>
+            <a href="CareerShortlist.html?category=healthcare" class="text-red-600 dark:text-red-400 font-semibold hover:underline">Explore Now →</a>
+          </div>
+        </div>
+        
+        <!-- Government & Civil Services -->
+        <div class="opportunity-card">
+          <div class="p-6">
+            <div class="w-16 h-16 bg-yellow-100 dark:bg-yellow-900 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-landmark text-3xl text-yellow-600 dark:text-yellow-400"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 dark:text-white">Government & Civil Services</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">IAS, Defence, Public Service - Serve the nation with pride.</p>
+            <a href="CareerShortlist.html?category=government" class="text-yellow-600 dark:text-yellow-400 font-semibold hover:underline">Explore Now →</a>
+          </div>
+        </div>
+        
+        <!-- Future & Emerging Careers -->
+        <div class="opportunity-card">
+          <div class="p-6">
+            <div class="w-16 h-16 bg-indigo-100 dark:bg-indigo-900 rounded-full flex items-center justify-center mb-4">
+              <i class="fas fa-rocket text-3xl text-indigo-600 dark:text-indigo-400"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 dark:text-white">Future & Emerging Careers</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">Sustainability, Robotics, New Energy - Pioneer tomorrow's jobs.</p>
+            <a href="FutureTrend.html" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Explore Now →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Trending Futures Section -->
+  <section class="py-16 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 dark:text-white">What's Shaping Tomorrow?</h2>
+      
+      <div class="glide trending-carousel">
+        <div class="glide__track" data-glide-el="track">
+          <ul class="glide__slides">
+            <!-- AI & Automation -->
+            <li class="glide__slide">
+              <div class="trend-card p-6 mx-2">
+                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-4">
+                  <i class="fas fa-robot text-xl text-blue-600 dark:text-blue-400"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 dark:text-white">AI & Automation</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">By 2030, 50% of jobs will need AI-related skills.</p>
+              </div>
+            </li>
+            
+            <!-- Green Energy & Sustainability -->
+            <li class="glide__slide">
+              <div class="trend-card p-6 mx-2">
+                <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mb-4">
+                  <i class="fas fa-leaf text-xl text-green-600 dark:text-green-400"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 dark:text-white">Green Energy & Sustainability</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Renewable energy jobs are growing 3x faster than other sectors.</p>
+              </div>
+            </li>
+            
+            <!-- Digital Economy -->
+            <li class="glide__slide">
+              <div class="trend-card p-6 mx-2">
+                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mb-4">
+                  <i class="fas fa-laptop-code text-xl text-purple-600 dark:text-purple-400"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 dark:text-white">Digital Economy</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Digital skills will be essential for 90% of jobs by 2035.</p>
+              </div>
+            </li>
+            
+            <!-- Remote Work & Global Careers -->
+            <li class="glide__slide">
+              <div class="trend-card p-6 mx-2">
+                <div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900 rounded-full flex items-center justify-center mb-4">
+                  <i class="fas fa-globe text-xl text-yellow-600 dark:text-yellow-400"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 dark:text-white">Remote Work & Global Careers</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">25% of professional jobs will be remote by 2025.</p>
+              </div>
+            </li>
+            
+            <!-- Biotechnology & Healthcare -->
+            <li class="glide__slide">
+              <div class="trend-card p-6 mx-2">
+                <div class="w-12 h-12 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mb-4">
+                  <i class="fas fa-dna text-xl text-red-600 dark:text-red-400"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 dark:text-white">Biotechnology & Healthcare</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Healthcare jobs will grow 15% faster than average through 2030.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="glide__arrows" data-glide-el="controls">
+          <button class="glide_arrow glide_arrow--left" data-glide-dir="<">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="glide_arrow glide_arrow--right" data-glide-dir=">">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Confused? Start Here Section -->
+  <section class="py-16 bg-gray-50 dark:bg-gray-900">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8 dark:text-white">Still Confused? Pick What Feels Right 👇</h2>
+      
+      <div class="flex flex-wrap justify-center gap-6 max-w-3xl mx-auto">
+        <a href="CareerShortlist.html?interest=science" class="pill-button bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 border-blue-300 dark:border-blue-700">
+          I Like Science 🔬
+        </a>
+        
+        <a href="CareerShortlist.html?interest=arts" class="pill-button bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 border-purple-300 dark:border-purple-700">
+          I Like Creativity 🎨
+        </a>
+        
+        <a href="CareerShortlist.html?interest=helping" class="pill-button bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 border-red-300 dark:border-red-700">
+          I Want to Help People ❤
+        </a>
+        
+        <a href="Quiz.html" class="pill-button bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 border-gray-300 dark:border-gray-700">
+          I Don't Know Yet 🤔
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Journey Roadmap Section -->
+  <section class="py-16 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 dark:text-white">Your Career Journey Roadmap</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="journey-step text-center">
+          <div class="w-16 h-16 bg-indigo-100 dark:bg-indigo-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">1</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2 dark:text-white">Explore Options</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Discover careers & subjects that match your interests</p>
+          <a href="CareerShortlist.html" class="text-indigo-600 dark:text-indigo-400 text-sm font-semibold">Get Started →</a>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="journey-step text-center">
+          <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-green-600 dark:text-green-400">2</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2 dark:text-white">Know Yourself</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Discover your interests, strengths & personality</p>
+          <a href="Quiz.html" class="text-green-600 dark:text-green-400 text-sm font-semibold">Take Quiz →</a>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="journey-step text-center">
+          <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-blue-600 dark:text-blue-400">3</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2 dark:text-white">Choose a Path</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Find courses, exams & colleges for your chosen path</p>
+          <a href="Admission.html" class="text-blue-600 dark:text-blue-400 text-sm font-semibold">Explore →</a>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="journey-step text-center">
+          <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-2xl font-bold text-purple-600 dark:text-purple-400">4</span>
+          </div>
+          <h3 class="text-lg font-bold mb-2 dark:text-white">Grow & Achieve</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Get mentorship & resources to achieve your goals</p>
+          <a href="Profile.html" class="text-purple-600 dark:text-purple-400 text-sm font-semibold">Boost Profile →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Motivational Stories Section -->
+  <section class="py-16 bg-gray-50 dark:bg-gray-900">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 dark:text-white">Success Stories from J&K</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Story 1 -->
+        <div class="story-card p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-4">
+              <span class="text-xl font-bold text-blue-600 dark:text-blue-400">R</span>
+            </div>
+            <div>
+              <h3 class="font-bold dark:text-white">Riya, 19</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Graphic Designer</p>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">
+            "I didn't know what to study after 12th. After exploring options on Disha, I discovered my passion for design. Now I'm studying at NIFT!"
+          </p>
+        </div>
+        
+        <!-- Story 2 -->
+        <div class="story-card p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mr-4">
+              <span class="text-xl font-bold text-green-600 dark:text-green-400">A</span>
+            </div>
+            <div>
+              <h3 class="font-bold dark:text-white">Arjun, 21</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Computer Science Student</p>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">
+            "The career quiz helped me realize my aptitude for technology. I'm now pursuing my dream degree in Computer Science at NIT Srinagar."
+          </p>
+        </div>
+        
+        <!-- Story 3 -->
+        <div class="story-card p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mr-4">
+              <span class="text-xl font-bold text-purple-600 dark:text-purple-400">S</span>
+            </div>
+            <div>
+              <h3 class="font-bold dark:text-white">Sameer, 20</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Medical Aspirant</p>
+            </div>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300">
+            "The mentorship program connected me with a doctor from my district who guided me through the NEET preparation process. Invaluable support!"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Closing Call-to-Action -->
+  <section class="py-16 gradient-animate text-white text-center">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">The future is full of opportunities. Start your journey today!</h2>
+      <a href="#opportunities" class="inline-block bg-white text-indigo-700 font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+        Let's Explore 🚀
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-10">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-lg font-bold text-white mb-4">Disha J&K</h3>
+        <p>Empowering the youth of Jammu & Kashmir with career guidance and educational resources.</p>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-white mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white">About Us</a></li>
+          <li><a href="#" class="hover:text-white">Contact</a></li>
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-white mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-white">Career Assessment</a></li>
+          <li><a href="#" class="hover:text-white">Scholarships</a></li>
+          <li><a href="#" class="hover:text-white">College Directory</a></li>
+          <li><a href="#" class="hover:text-white">Success Stories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-white mb-4">Connect</h3>
+        <div class="flex space-x-4">
+          <a href="#" class="hover:text-white"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-sm mt-8 border-t border-gray-700 pt-6">&copy; 2025 Disha J&K. All rights reserved.</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/glide.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Theme toggle functionality
+      const themeToggle = document.getElementById('theme-toggle');
+      const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+      const currentTheme = localStorage.getItem('theme');
+
+      // Set initial theme
+      if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.checked = true;
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeToggle.checked = false;
+      }
+
+      // Toggle theme when switch is clicked
+      themeToggle.addEventListener('change', function() {
+        if (this.checked) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+        }
+      });
+
+      // Profile dropdown
+      const profileButton = document.getElementById('profile-button');
+      const profileMenu = document.getElementById('profile-menu');
+
+      if (profileButton && profileMenu) {
+        profileButton.addEventListener('click', function(e) {
+          e.stopPropagation();
+          profileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(event) {
+        if (profileMenu && !profileButton.contains(event.target) && !profileMenu.contains(event.target)) {
+          profileMenu.classList.add('hidden');
+        }
+      });
+
+      // Initialize Glide.js carousel
+      new Glide('.trending-carousel', {
+        type: 'carousel',
+        perView: 3,
+        gap: 20,
+        breakpoints: {
+          1024: {
+            perView: 2
+          },
+          768: {
+            perView: 1
+          }
+        }
+      }).mount();
+
+      // Scroll animation
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

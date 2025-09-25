@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Reels</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .reel {
+      display: none;
+    }
+    .reel.active {
+      display: block;
+    }
+    .filter-btn.active {
+      background-color: white;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-cyan-400 to-cyan-700 min-h-screen flex flex-col items-center">
+
+  <!-- Subheading -->
+  <section class="text-center py-6 shadow-sm w-full">
+    <h2 class="text-3xl font-bold text-white">Career Reels</h2>
+    <p class="text-gray-100 mt-2">Use arrows to explore career journeys</p>
+
+    <!-- Navigation Row (Home + Filter Buttons) -->
+    <div class="mt-4 flex justify-center gap-4 flex-wrap">
+      <!-- Home Button -->
+      <a href="Home.html" class="bg-white/20 text-white px-4 py-2 rounded-lg hover:bg-white/40">
+        Home
+      </a>
+      <!-- Filter Buttons -->
+      <button class="filter-btn active bg-white/20 text-white px-4 py-2 rounded-lg hover:bg-white/40" data-category="all">ALL</button>
+      <button class="filter-btn bg-white/20 text-white px-4 py-2 rounded-lg hover:bg-white/40" data-category="science">Science</button>
+      <button class="filter-btn bg-white/20 text-white px-4 py-2 rounded-lg hover:bg-white/40" data-category="commerce">Commerce</button>
+      <button class="filter-btn bg-white/20 text-white px-4 py-2 rounded-lg hover:bg-white/40" data-category="arts">Arts</button>
+    </div>
+  </section>
+
+  <!-- Reels Container -->
+  <section class="relative w-full max-w-3xl flex-1 flex items-center justify-center">
+    <!-- Reel 1 -->
+    <div class="reel" data-category="science">
+      <iframe 
+        title="Career in Computer Engineering"
+        data-src="https://www.youtube.com/embed/7aW7aYdV7KQ?autoplay=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=7aW7aYdV7KQ"
+        frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="w-full h-[500px] rounded-2xl shadow-lg">
+      </iframe>
+      <div class="overlay text-white mt-2 text-center">
+        <h3 class="font-bold">Career in Computer Engineering</h3>
+        <p>Opportunities in software, AI & hardware.</p>
+      </div>
+    </div>
+
+    <!-- Reel 2 -->
+    <div class="reel" data-category="arts">
+      <iframe 
+        title="Career in Design"
+        data-src="https://www.youtube.com/embed/EcEQeGFHRbA?autoplay=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=EcEQeGFHRbA"
+        frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="w-full h-[500px] rounded-2xl shadow-lg">
+      </iframe>
+      <div class="overlay text-white mt-2 text-center">
+        <h3 class="font-bold">Career in Design</h3>
+        <p>UI/UX, product & creative industries.</p>
+      </div>
+    </div>
+
+    <!-- Reel 3 -->
+    <div class="reel" data-category="commerce">
+      <iframe 
+        title="Career in Marketing"
+        data-src="https://www.youtube.com/embed/1GR-VrYbKgM?autoplay=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=1GR-VrYbKgM"
+        frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="w-full h-[500px] rounded-2xl shadow-lg">
+      </iframe>
+      <div class="overlay text-white mt-2 text-center">
+        <h3 class="font-bold">Career Options</h3>
+        <p>Know how many career paths are present.</p>
+      </div>
+    </div>
+
+    <!-- Reel 4 -->
+    <div class="reel" data-category="science">
+      <iframe 
+        title="Career in Data Science"
+        data-src="https://www.youtube.com/embed/yYFaHSPTY6U?autoplay=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=yYFaHSPTY6U"
+        frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="w-full h-[500px] rounded-2xl shadow-lg">
+      </iframe>
+      <div class="overlay text-white mt-2 text-center">
+        <h3 class="font-bold">Short Advice for All</h3>
+        <p>Advice for career and its growth.</p>
+      </div>
+    </div>
+
+    <!-- Reel 5 -->
+    <div class="reel" data-category="commerce">
+      <iframe 
+        title="Career in Healthcare"
+        data-src="https://www.youtube.com/embed/5p8w38GCetI?autoplay=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=5p8w38GCetI"
+        frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="w-full h-[500px] rounded-2xl shadow-lg">
+      </iframe>
+      <div class="overlay text-white mt-2 text-center">
+        <h3 class="font-bold">Stipend in Various Fields</h3>
+        <p>Know about how much a certain field pays.</p>
+      </div>
+    </div>
+
+        <!-- Reel 6 -->
+    <div class="reel" data-category="science">
+      <iframe 
+        title="The Strongest Material in the Universe"
+        data-src="https://www.youtube.com/embed/6PaLnLxCAmQ?autoplay=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=6PaLnLxCAmQ"
+        frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" 
+        allowfullscreen class="w-full h-[500px] rounded-2xl shadow-lg">
+      </iframe>
+      <div class="overlay text-white mt-2 text-center">
+        <h3 class="font-bold">Some Knowledge</h3>
+        <p>Know about the strongest material in the universe.</p>
+      </div>
+    </div>
+  
+    <!-- Reel 7 -->
+    <div class="reel" data-category="commerce">
+      <iframe 
+        title="5 Short Term Courses for Commerce Students"
+        data-src="https://www.youtube.com/embed/-YmsjqPKwMk?autoplay=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=-YmsjqPKwMk"
+        frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" 
+        allowfullscreen class="w-full h-[500px] rounded-2xl shadow-lg">
+      </iframe>
+      <div class="overlay text-white mt-2 text-center">
+        <h3 class="font-bold">Courses for Commerce Students</h3>
+        <p>Explore 5 short-term courses after commerce.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Buttons -->
+  <div class="flex gap-6 my-6">
+    <button id="prevBtn" class="bg-white text-cyan-600 font-bold px-6 py-3 rounded-full shadow-lg hover:bg-gray-200">⟵ Prev</button>
+    <button id="nextBtn" class="bg-white text-cyan-600 font-bold px-6 py-3 rounded-full shadow-lg hover:bg-gray-200">Next ⟶</button>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const reels = document.querySelectorAll(".reel");
+    let currentIndex = 0;
+    let currentCategory = "all";
+
+    function getFilteredReels() {
+      if (currentCategory === "all") {
+        return Array.from(reels);
+      }
+      return Array.from(reels).filter(r => r.dataset.category === currentCategory);
+    }
+
+    function showReel(index) {
+  const filteredReels = getFilteredReels();
+  reels.forEach(reel => {
+    const iframe = reel.querySelector("iframe");
+    if (filteredReels[index] === reel) {
+      reel.classList.add("active");
+      iframe.src = iframe.dataset.src;
+    } else {
+      reel.classList.remove("active");
+      iframe.src = "";
+    }
+  });
+}
+
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const filteredReels = getFilteredReels();
+      currentIndex = (currentIndex + 1) % filteredReels.length;
+      showReel(currentIndex);
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const filteredReels = getFilteredReels();
+      currentIndex = (currentIndex - 1 + filteredReels.length) % filteredReels.length;
+      showReel(currentIndex);
+    });
+
+    // Filter buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.category;
+        currentIndex = 0;
+        showReel(currentIndex);
+      });
+    });
+
+    // Initialize
+    showReel(currentIndex);
+  </script>
+</body>
+</html>

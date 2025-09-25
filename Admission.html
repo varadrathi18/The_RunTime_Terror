@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admission & Scholarship Advisor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          50:"#eef7ff",100:"#d8ecff",200:"#b6dbff",300:"#88c2ff",400:"#56a2ff",500:"#2f83f9",
+          600:"#1f67d6",700:"#1b56af",800:"#184a91",900:"#163f77",
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+ /* Apps Menu */
+.apps-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 320px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  z-index: 50;
+  margin-top: 8px;
+  display: grid;
+}
+
+/* Keep hidden by default (Tailwind adds hidden class) */
+.apps-menu.hidden {
+  display: none;
+}
+
+.app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  text-decoration: none;
+  color: #4b5563;
+}
+
+.app-item:hover {
+  background-color: #f3f4f6;
+  transform: translateY(-2px);
+}
+
+.app-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #e0e7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  color: #4f46e5;
+  font-size: 18px;
+}
+
+.app-name {
+  font-size: 12px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-left-color: #2f83f9;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Success/Error messages */
+.message {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- Header -->
+<header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+  <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+    <!-- Logo -->
+    <a href="index.html" class="flex items-center space-x-3">
+      <img src="Disha.png" alt="Disha J&K Logo" class="h-14 md:h-16 w-auto">
+      <span class="text-xl md:text-2xl font-bold text-gray-800">Disha J&amp;K</span>
+    </a>
+
+    <div class="flex items-center space-x-4 mr-2">
+      <!-- Apps Menu -->
+      <div class="relative">
+        <button id="apps-menu-button" class="p-2 rounded-full hover:bg-gray-100 transition-all">
+          <div class="grid grid-cols-3 gap-1 w-6 h-6">
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+            <div class="w-1.5 h-1.5 bg-gray-600 rounded-full"></div>
+          </div>
+        </button>    
+
+        <!-- Apps Menu Dropdown -->
+        <div id="apps-menu" class="apps-menu hidden">
+          <a href="Home.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-road"></i></div>
+            <span class="app-name">Home</span>
+          </a>
+          <a href="CareerShortlist.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-list"></i></div>
+            <span class="app-name">Career Shortlist</span>
+          </a>
+          <a href="Quiz.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-chart-line"></i></div>
+            <span class="app-name">Quiz</span>
+          </a>
+          <a href="Admission.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-book"></i></div>
+            <span class="app-name">Admission Tracking</span>
+          </a>
+          <a href="CourseMap.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-brain"></i></div>
+            <span class="app-name">Course to Career Map</span>
+          </a>
+          <a href="Map.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-user-graduate"></i></div>
+            <span class="app-name">Map Feature</span>
+          </a>
+          <a href="FutureTrend.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-globe"></i></div>
+            <span class="app-name">Future Trends</span>
+          </a>
+          <a href="Reels.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-video"></i></div>
+            <span class="app-name">Career Reels</span>
+          </a>
+          <a href="About.html" class="app-item">
+            <div class="app-icon"><i class="fas fa-newspaper"></i></div>
+            <span class="app-name">About Us</span>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Profile Menu -->
+      <div class="relative">
+        <button id="profile-button" class="w-10 h-10 bg-cyan-700 text-white rounded-full flex items-center justify-center font-bold">
+          A
+        </button>
+        
+        <div id="profile-menu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50 hidden">
+          <div class="px-4 py-2 border-b">
+            <p class="text-sm font-medium">Ayesha Khan</p>
+            <p class="text-xs text-gray-500">Grade 12, Srinagar</p>
+          </div>
+          <a href="Profile.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
+          <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 border-t">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Subheading (no bottom border now) -->
+<section class="bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 py-6 flex items-center space-x-3">
+    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold">
+      AI
+    </div>
+    <div>
+      <h1 class="text-lg font-semibold text-slate-900">Admission & Scholarship Advisor</h1>
+      <p class="text-sm text-gray-500">Government-guided college & scholarship suggestions</p>
+    </div>
+  </div>
+</section>
+
+<main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+
+<!-- Input Section -->
+<section class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+  <div class="bg-gradient-to-r from-brand-50 to-white px-6 py-5 border-b">
+    <h2 class="text-xl font-semibold text-slate-900">Enter Your Details</h2>
+    <p class="text-sm text-slate-500">Fill the details to get college and scholarship suggestions.</p>
+  </div>
+  <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Class -->
+    <div>
+      <label class="block text-sm font-medium text-slate-700">Class *</label>
+      <select id="classSelect" class="w-full rounded-lg border-slate-300 focus:ring-1 focus:ring-brand-500 focus:border-brand-500">
+        <option value="">Select</option>
+        <option value="10th">10th</option>
+        <option value="12th">12th</option>
+        <option value="Diploma">Diploma</option>
+      </select>
+    </div>
+
+    <!-- Marks -->
+    <div id="marksBlock" class="hidden">
+      <label id="marksLabel" class="block text-sm font-medium text-slate-700">Marks (%)</label>
+      <input type="number" id="marksInput" placeholder="e.g., 82" min="0" max="100" step="0.1"
+        class="w-full rounded-lg border-slate-300 focus:ring-1 focus:ring-brand-500 focus:border-brand-500" />
+    </div>
+
+    <!-- Grade (10th only) -->
+    <div id="gradeBlock" class="hidden">
+      <label class="block text-sm font-medium text-slate-700">Grade</label>
+      <select id="gradeSelect" class="w-full rounded-lg border-slate-300 focus:ring-1 focus:ring-brand-500 focus:border-brand-500">
+        <option value="">Select</option>
+        <option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option>
+      </select>
+    </div>
+
+    <!-- Stream (12th only) -->
+    <div id="streamBlock" class="hidden">
+      <label class="block text-sm font-medium text-slate-700">Stream (12th)</label>
+      <select id="streamSelect" class="w-full rounded-lg border-slate-300 focus:ring-1 focus:ring-brand-500 focus:border-brand-500">
+        <option value="">Select</option>
+        <option value="Science">Science</option>
+        <option value="Commerce">Commerce</option>
+        <option value="Arts">Arts</option>
+        <option value="Vocational">Vocational</option>
+      </select>
+    </div>
+
+    <!-- Exam -->
+    <div id="examBlock" class="hidden">
+      <label id="examLabel" class="block text-sm font-medium text-slate-700">Exam Score</label>
+      <input type="number" id="examInput" min="0" step="1" placeholder="Enter exam score"
+        class="w-full rounded-lg border-slate-300 focus:ring-1 focus:ring-brand-500 focus:border-brand-500" />
+      <p id="examHint" class="text-xs text-slate-500 mt-1"></p>
+    </div>
+
+    <!-- Polytechnic Rank (Diploma only) -->
+    <div id="rankBlock" class="hidden">
+      <label class="block text-sm font-medium text-slate-700">Polytechnic Entrance Rank (optional)</label>
+      <input type="number" id="rankInput" placeholder="Enter rank if available"
+        class="w-full rounded-lg border-slate-300 focus:ring-1 focus:ring-brand-500 focus:border-brand-500" />
+    </div>
+
+    <!-- Category -->
+    <div>
+      <label class="block text-sm font-medium text-slate-700">Category</label>
+      <select id="categorySelect" class="w-full rounded-lg border-slate-300 focus:ring-1 focus:ring-brand-500 focus:border-brand-500">
+        <option value="">Select</option>
+        <option value="GEN">General</option>
+        <option value="OBC">OBC</option>
+        <option value="SC">SC</option>
+        <option value="ST">ST</option>
+        <option value="EWS">EWS</option>
+        <option value="PWD">PwD</option>
+      </select>
+    </div>
+
+    <!-- Income -->
+    <div>
+      <label class="block text-sm font-medium text-slate-700">Annual Family Income (₹)</label>
+      <input type="number" id="incomeInput" min="0" step="1000" placeholder="e.g., 200000"
+        class="w-full rounded-lg border-slate-300 focus:ring-1 focus:ring-brand-500 focus:border-brand-500" />
+    </div>
+
+    <!-- Buttons -->
+    <div class="md:col-span-2 flex flex-wrap items-center gap-3 pt-2">
+      <button id="suggestBtn" class="px-5 py-2.5 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700">Get Suggestions</button>
+      <button id="resetBtn" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200">
+  <div class="px-6 py-5 border-b">
+    <h3 class="text-lg font-semibold">Eligible Colleges</h3>
+  </div>
+  <div id="loadingColleges" class="hidden">
+    <div class="spinner"></div>
+    <p class="text-center text-slate-500">Loading colleges...</p>
+  </div>
+  <div id="collegeContainer" class="p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  <div id="collegeEmpty" class="p-6 hidden">
+    <p class="text-slate-500 text-sm">No colleges found. Adjust your inputs.</p>
+  </div>
+</section>
+
+<section class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200">
+  <div class="px-6 py-5 border-b">
+    <h3 class="text-lg font-semibold">Eligible Scholarships</h3>
+  </div>
+  <div id="loadingScholarships" class="hidden">
+    <div class="spinner"></div>
+    <p class="text-center text-slate-500">Loading scholarships...</p>
+  </div>
+  <div id="scholarshipContainer" class="p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  <div id="scholarshipEmpty" class="p-6 hidden">
+    <p class="text-slate-500 text-sm">No scholarships found. Adjust your inputs.</p>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white rounded-lg p-8">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div>
+      <h3 class="text-lg font-bold mb-4">Disha J&K</h3>
+      <p class="text-gray-400">Empowering the youth of Jammu & Kashmir with career guidance and educational resources.</p>
+    </div>
+    
+    <div>
+      <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h3 class="text-lg font-bold mb-4">Resources</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="text-gray-400 hover:text-white">Career Assessment</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white">Scholarships</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white">College Directory</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white">Success Stories</a></li>
+      </ul>
+    </div>
+    
+    <div>
+      <h3 class="text-lg font-bold mb-4">Connect With Us</h3>
+      <div class="flex space-x-4">
+        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+    <p>&copy; 2025 Disha J&K. All rights reserved. An initiative for Smart India Hackathon 2025.</p>
+  </div>
+</footer>
+
+<script>
+// ---------- Input logic ----------
+const classSelect = document.getElementById("classSelect");
+const marksBlock = document.getElementById("marksBlock");
+const gradeBlock = document.getElementById("gradeBlock");
+const streamBlock = document.getElementById("streamBlock");
+const examBlock = document.getElementById("examBlock");
+const rankBlock = document.getElementById("rankBlock");
+const examLabel = document.getElementById("examLabel");
+const examHint = document.getElementById("examHint");
+
+classSelect.addEventListener("change", () => {
+  [marksBlock, gradeBlock, streamBlock, examBlock, rankBlock].forEach(b => b.classList.add("hidden"));
+  if (classSelect.value === "10th") { marksBlock.classList.remove("hidden"); gradeBlock.classList.remove("hidden"); }
+  if (classSelect.value === "12th") { marksBlock.classList.remove("hidden"); streamBlock.classList.remove("hidden"); }
+  if (classSelect.value === "Diploma") { marksBlock.classList.remove("hidden"); rankBlock.classList.remove("hidden"); }
+});
+
+document.getElementById("streamSelect").addEventListener("change", () => {
+  const s = document.getElementById("streamSelect").value;
+  examBlock.classList.add("hidden");
+  if (s === "Science") { examLabel.textContent = "JEE / CET / NEET Score"; examHint.textContent = "Enter your competitive exam score"; examBlock.classList.remove("hidden"); }
+  if (s === "Commerce") { examLabel.textContent = "CA Foundation / CUET Score"; examHint.textContent = "Enter your score"; examBlock.classList.remove("hidden"); }
+  if (s === "Arts") { examLabel.textContent = "CUET / State Entrance Score"; examHint.textContent = "Enter score"; examBlock.classList.remove("hidden"); }
+  if (s === "Vocational") { examLabel.textContent = "Skill Test / Diploma Entrance"; examHint.textContent = "Optional"; examBlock.classList.remove("hidden"); }
+});
+
+// ---------- Dynamic Data Functions ----------
+
+// Function to fetch colleges from API or localStorage
+async function fetchColleges() {
+  // In a real app, this would be an API call
+  // For demo purposes, we'll simulate dynamic data with localStorage
+  
+  // Check if we have data in localStorage
+  let colleges = localStorage.getItem('collegesData');
+  
+  if (!colleges) {
+    // If no data exists, create initial data and store it
+    colleges = [
+      { id: 1, name: "Delhi Public School", class: "10th", minMarks: 35, details: "Admission to 11th Science/Commerce/Arts." },
+      { id: 2, name: "St. Xavier's High School, Mumbai", class: "10th", minMarks: 35, details: "ICSE/CBSE 11th admissions." },
+      { id: 3, name: "IIT Bombay", class: "12th", stream: "Science", minMarks: 80, exam: "JEE", details: "Admission via JEE Advanced." },
+      { id: 4, name: "AIIMS Delhi", class: "12th", stream: "Science", minMarks: 80, exam: "NEET", details: "MBBS admissions via NEET." },
+      { id: 5, name: "NIT Trichy", class: "12th", stream: "Science", minMarks: 80, exam: "JEE", details: "Engineering programs." },
+      { id: 6, name: "SRCC, Delhi", class: "12th", stream: "Commerce", minMarks: 80, exam: "CUET", details: "B.Com, Economics." },
+      { id: 7, name: "Lady Shri Ram, Delhi", class: "12th", stream: "Arts", minMarks: 80, exam: "CUET", details: "Arts & Humanities." },
+      { id: 8, name: "Christ University, Bangalore", class: "12th", stream: "Commerce", minMarks: 75, exam: "CUET", details: "Commerce/Management." },
+      { id: 9, name: "VJTI Mumbai", class: "Diploma", minMarks: 60, details: "Polytechnic & Engineering." },
+      { id: 10, name: "PICT Pune", class: "Diploma", minMarks: 60, details: "Computer & IT Engineering." }
+    ];
+    localStorage.setItem('collegesData', JSON.stringify(colleges));
+  } else {
+    colleges = JSON.parse(colleges);
+  }
+  
+  // Simulate API delay
+  await new Promise(resolve => setTimeout(resolve, 800));
+  
+  return colleges;
+}
+
+// Function to fetch scholarships from API or localStorage
+async function fetchScholarships() {
+  // In a real app, this would be an API call
+  // For demo purposes, we'll simulate dynamic data with localStorage
+  
+  // Check if we have data in localStorage
+  let scholarships = localStorage.getItem('scholarshipsData');
+  
+  if (!scholarships) {
+    // If no data exists, create initial data and store it
+    scholarships = [
+      { id: 1, name: "National Means Cum Merit Scholarship", minMarks: 55, category: ["GEN", "OBC", "SC", "ST"], income: 200000, details: "₹12,000 per year till Class 12" },
+      { id: 2, name: "INSPIRE (Science)", minMarks: 80, category: ["GEN", "OBC", "SC", "ST"], income: Infinity, details: "₹80,000/year for 5 years" },
+      { id: 3, name: "AICTE Pragati (Girls)", minMarks: 60, category: ["GEN", "OBC", "SC", "ST"], income: 800000, details: "₹50,000/year for girls in technical education" },
+      { id: 4, name: "Post-Matric Scholarship", minMarks: 50, category: ["SC", "ST", "OBC", "EWS"], income: 250000, details: "Covers tuition + allowance" }
+    ];
+    localStorage.setItem('scholarshipsData', JSON.stringify(scholarships));
+  } else {
+    scholarships = JSON.parse(scholarships);
+  }
+  
+  // Simulate API delay
+  await new Promise(resolve => setTimeout(resolve, 800));
+  
+  return scholarships;
+}
+
+// Function to update data (simulating dynamic updates)
+function updateData() {
+  // In a real app, this would be called when new data is available
+  // For demo purposes, we'll simulate updates by modifying localStorage data
+  
+  // Update colleges data
+  let colleges = JSON.parse(localStorage.getItem('collegesData') || '[]');
+  if (colleges.length > 0) {
+    // Add a new college occasionally (simulating dynamic updates)
+    if (Math.random() > 0.7) {
+      const newCollege = {
+        id: Date.now(),
+        name: "New College " + (colleges.length + 1),
+        class: ["10th", "12th", "Diploma"][Math.floor(Math.random() * 3)],
+        minMarks: Math.floor(Math.random() * 30) + 50,
+        details: "Recently added college with updated admission criteria."
+      };
+      colleges.push(newCollege);
+      localStorage.setItem('collegesData', JSON.stringify(colleges));
+    }
+  }
+  
+  // Update scholarships data
+  let scholarships = JSON.parse(localStorage.getItem('scholarshipsData') || '[]');
+  if (scholarships.length > 0) {
+    // Add a new scholarship occasionally (simulating dynamic updates)
+    if (Math.random() > 0.7) {
+      const newScholarship = {
+        id: Date.now(),
+        name: "New Scholarship " + (scholarships.length + 1),
+        minMarks: Math.floor(Math.random() * 30) + 50,
+        category: ["GEN", "OBC", "SC", "ST", "EWS", "PWD"][Math.floor(Math.random() * 6)],
+        income: Math.floor(Math.random() * 500000) + 100000,
+        details: "Recently announced scholarship opportunity."
+      };
+      scholarships.push(newScholarship);
+      localStorage.setItem('scholarshipsData', JSON.stringify(scholarships));
+    }
+  }
+}
+
+// ---------- Suggestion logic ----------
+document.getElementById("suggestBtn").addEventListener("click", async () => {
+  const cls = classSelect.value;
+  const marks = parseFloat(document.getElementById("marksInput").value) || 0;
+  const stream = document.getElementById("streamSelect").value;
+  const exam = parseFloat(document.getElementById("examInput").value) || 0;
+  const category = document.getElementById("categorySelect").value;
+  const income = parseFloat(document.getElementById("incomeInput").value) || Infinity;
+
+  // Show loading indicators
+  document.getElementById("loadingColleges").classList.remove("hidden");
+  document.getElementById("loadingScholarships").classList.remove("hidden");
+  document.getElementById("collegeContainer").innerHTML = "";
+  document.getElementById("scholarshipContainer").innerHTML = "";
+  document.getElementById("collegeEmpty").classList.add("hidden");
+  document.getElementById("scholarshipEmpty").classList.add("hidden");
+
+  // Simulate data updates (in a real app, this would be done server-side)
+  updateData();
+
+  try {
+    // Fetch colleges (dynamic data)
+    const colleges = await fetchColleges();
+    
+    // Hide loading indicator
+    document.getElementById("loadingColleges").classList.add("hidden");
+    
+    // Filter colleges based on user input
+    const colC = document.getElementById("collegeContainer");
+    colC.innerHTML = "";
+    const eligibleCols = colleges.filter(c => {
+      if (c.class !== cls) return false;
+      if (marks < c.minMarks) return false;
+      if (c.stream && c.stream !== stream) return false;
+      if (c.exam && exam === 0) return false;
+      return true;
+    });
+    
+    if (eligibleCols.length === 0) {
+      document.getElementById("collegeEmpty").classList.remove("hidden");
+    } else {
+      document.getElementById("collegeEmpty").classList.add("hidden");
+      eligibleCols.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "p-4 bg-brand-50 rounded-lg shadow cursor-pointer";
+        div.innerHTML = `<strong>${c.name}</strong><p class="text-sm">${c.details}</p>`;
+        colC.appendChild(div);
+      });
+    }
+
+    // Fetch scholarships (dynamic data)
+    const scholarships = await fetchScholarships();
+    
+    // Hide loading indicator
+    document.getElementById("loadingScholarships").classList.add("hidden");
+    
+    // Filter scholarships based on user input
+    const schC = document.getElementById("scholarshipContainer");
+    schC.innerHTML = "";
+    const eligibleSch = scholarships.filter(s => {
+      if (marks < s.minMarks) return false;
+      if (s.category && !s.category.includes(category)) return false;
+      if (income > s.income) return false;
+      return true;
+    });
+    
+    if (eligibleSch.length === 0) {
+      document.getElementById("scholarshipEmpty").classList.remove("hidden");
+    } else {
+      document.getElementById("scholarshipEmpty").classList.add("hidden");
+      eligibleSch.forEach(s => {
+        const div = document.createElement("div");
+        div.className = "p-4 bg-green-50 rounded-lg shadow cursor-pointer";
+        div.innerHTML = `<strong>${s.name}</strong><p class="text-sm">${s.details}</p>`;
+        schC.appendChild(div);
+      });
+    }
+  } catch (error) {
+    console.error("Error fetching data:", error);
+    // Hide loading indicators
+    document.getElementById("loadingColleges").classList.add("hidden");
+    document.getElementById("loadingScholarships").classList.add("hidden");
+    
+    // Show error message
+    const errorDiv = document.createElement("div");
+    errorDiv.className = "message error";
+    errorDiv.textContent = "Error loading data. Please try again.";
+    document.getElementById("collegeContainer").parentNode.insertBefore(errorDiv, document.getElementById("collegeContainer"));
+  }
+});
+
+// Reset
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll("input,select").forEach(i => i.value = "");
+  document.getElementById("collegeContainer").innerHTML = "";
+  document.getElementById("scholarshipContainer").innerHTML = "";
+  document.getElementById("collegeEmpty").classList.add("hidden");
+  document.getElementById("scholarshipEmpty").classList.add("hidden");
+  document.getElementById("loadingColleges").classList.add("hidden");
+  document.getElementById("loadingScholarships").classList.add("hidden");
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const profileButton = document.getElementById('profile-button');
+  const profileMenu = document.getElementById('profile-menu');
+
+  const appsMenuButton = document.getElementById('apps-menu-button');
+  const appsMenu = document.getElementById('apps-menu');
+
+  function toggleMenu(button, menu) {
+    if (!button || !menu) return;
+    button.addEventListener('click', function (e) {
+      e.stopPropagation();
+
+      // Close other menus
+      document.querySelectorAll('#apps-menu, #profile-menu').forEach(m => {
+        if (m !== menu) m.classList.add('hidden');
+      });
+
+      // Toggle this menu
+      menu.classList.toggle('hidden');
+    });
+  }
+
+  toggleMenu(profileButton, profileMenu);
+  toggleMenu(appsMenuButton, appsMenu);
+
+  // Close menus when clicking outside
+  document.addEventListener('click', function (event) {
+    if (!profileButton.contains(event.target) && !profileMenu.contains(event.target)) {
+      profileMenu.classList.add('hidden');
+    }
+    if (!appsMenuButton.contains(event.target) && !appsMenu.contains(event.target)) {
+      appsMenu.classList.add('hidden');
+    }
+  });
+});
+
+</script>
+</body>
+</html>
